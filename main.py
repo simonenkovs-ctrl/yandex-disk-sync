@@ -15,6 +15,13 @@ if sys.platform == "win32":
             except Exception:
                 pass
 
+# 1b. Create app mutex so Inno Setup can detect a running instance (AppMutex)
+if sys.platform == "win32":
+    try:
+        ctypes.windll.kernel32.CreateMutexW(None, False, "YandexDiskSyncAppMutex")
+    except Exception:
+        pass
+
 # 2. Auto-detach from terminal so closing console never kills the application
 if sys.platform == "win32" and "--foreground" not in sys.argv and not getattr(sys, "frozen", False):
     exe_lower = sys.executable.lower()
