@@ -29,7 +29,7 @@ class DailySyncWorker(
         }
 
         // Прямая синхронизация в воркере (обходит ограничение Android 12+ на запуск FGS из фона)
-        val pm = applicationContext.getSystemService(Context.WAKE_LOCK_SERVICE) as? android.os.PowerManager
+        val pm = applicationContext.getSystemService(android.content.Context.WAKE_LOCK_SERVICE) as? android.os.PowerManager
         val wakeLock = pm?.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "YandexSync:DailyWorker")
         wakeLock?.acquire(10 * 60 * 1000L)
 
