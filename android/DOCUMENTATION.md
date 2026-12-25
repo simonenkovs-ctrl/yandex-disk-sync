@@ -1,6 +1,6 @@
 # 📱 Документация проекта: Яндекс Диск Синхронизатор для Android
 
-> **Версия:** 1.3.5 (Android Edition)  
+> **Версия:** 1.4.0 (Android Edition)  
 > **Платформа:** Android (API 26+ / Android 8.0 — 15.0)  
 > **Стек технологий:** Kotlin 2.0, Jetpack Compose, Material 3, Coroutines & Flow, AndroidX WorkManager, Room SQLite, OkHttp 4, AndroidX DocumentFile (SAF)  
 > **Репозиторий:** `simonenkovs-ctrl/yandex-disk-sync` (ветка `android`)

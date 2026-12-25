@@ -28,13 +28,20 @@ class DailySyncWorker(
             return Result.failure()
         }
 
-        try {
-            // Запускаем фоновую службу синхронизации
-            SyncForegroundService.startSync(applicationContext)
-            return Result.success()
+        // Прямая синхронизация в воркере (обходит ограничение Android 12+ на запуск FGS из фона)
+        val pm = applicationContext.getSystemService(Context.WAKE_LOCK_SERVICE) as? android.os.PowerManager
+        val wakeLock = pm?.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "YandexSync:DailyWorker")
+        wakeLock?.acquire(10 * 60 * 1000L)
+
+        return try {
+            app.syncEngine.syncAll()
+            Log.i(TAG, "Ежедневная автосинхронизация завершена")
+            Result.success()
         } catch (e: Exception) {
-            Log.e(TAG, "Ошибка запуска синхронизации через DailySyncWorker: ${e.message}", e)
-            return Result.retry()
+            Log.e(TAG, "Ошибка ежедневной автосинхронизации: ${e.message}", e)
+            Result.retry()
+        } finally {
+            wakeLock?.let { if (it.isHeld) it.release() }
         }
     }
 
